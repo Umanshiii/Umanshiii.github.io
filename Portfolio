@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umanshi Gupta | Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;
+  --card:#ffffff;
+  --ink:#1f2138;
+  --soft:#555060;
+  --accent:#8b3d5b;
+  --line:#ede6df;
+  --tint:#fbf5ed;
+  --highlight:#e89f6e;
+  --on:#ffffff;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#15162a;
+    --card:#1e2038;
+    --ink:#f4efe8;
+    --soft:#cbc3d0;
+    --accent:#e89f6e;
+    --line:#383a58;
+    --tint:#33283c;
+    --highlight:#e89f6e;
+    --on:#1c1e3a;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.65 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(2.6rem,7vw,4.2rem)}
+h2{font-size:2rem;margin-bottom:20px}
+h3{font-size:1.3rem}
+a{color:var(--accent)}
+p,li{color:var(--soft)}
+.wrap{max-width:960px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:14px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft);border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:center}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:130px 130px 10px 10px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(139, 61, 91, 0.05)}
+.role{font-size:1.25rem;color:var(--accent);margin:8px 0 16px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn,.chip{font:600 0.95rem "Source Sans 3",sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:9px 18px;cursor:pointer;text-decoration:none;transition:all 0.15s ease}
+.btn.main,.chip[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.chip{padding:5px 14px;border-color:var(--line);color:var(--ink);background:var(--card)}
+.btn:hover,.chip:hover{border-color:var(--accent);background:var(--tint)}
+.btn.main:hover{background:var(--accent);filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--highlight);outline-offset:2px}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;box-shadow:0 2px 8px rgba(31, 33, 56, 0.02)}
+summary{cursor:pointer;padding:20px 24px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:1.8rem;color:var(--accent);line-height:1}
+details[open] summary::after{content:"−"}
+details[open]{border-color:var(--accent)}
+.body,.box{padding:0 24px 22px}.box{padding-top:22px}
+ul{padding-left:20px;margin:10px 0}
+.tech{font-size:.95rem;margin:10px 0}
+[hidden]{display:none!important}
+input,textarea{width:100%;font:inherit;padding:10px 12px;margin:4px 0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
+footer{padding:28px 0;color:var(--soft)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:240px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
+<main class="wrap">
+<section id="about" class="hero">
+<div>
+<h1>Umanshi Gupta</h1>
+<div class="role">Software Developer: Python, Full-Stack and Machine Learning</div>
+<p>I am a final-year Computer Science (Data Science) student in Bhopal. I build full-stack applications and machine learning systems, from LLM-powered tools to Hindi and Hinglish intent classification. I am open to software and ML roles.</p>
+<div class="row">
+  <a class="btn main" href="#projects">View my projects</a>
+  <a class="btn" href="https://github.com/Umanshiii" target="_blank" rel="noreferrer">GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/umanshiii/" target="_blank" rel="noreferrer">LinkedIn</a>
+  <a class="btn" href="https://leetcode.com/u/umanshi/" target="_blank" rel="noreferrer">LeetCode</a>
+  <a class="btn" href="https://www.hackerrank.com/umanshiii" target="_blank" rel="noreferrer">HackerRank</a>
+</div>
+</div>
+<img src="WhatsApp Image 2026-09-25 at 9.51.35 PM.jpeg" alt="Portrait of Umanshi Gupta" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/175827520?v=4'">
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p>Choose a technology to see where I used it, then open a project for details.</p>
+<div class="row" id="filters" style="margin:14px 0 8px"></div>
+<p id="count" aria-live="polite" class="tech"></p>
+<div id="list"></div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<div class="box"><h3>Python Developer Intern, Infosys Springboard</h3><p>Virtual internship, September 2026 to present</p><ul><li>Building a Feature Management System with release control assistance using Python and FastAPI.</li><li>Designing and testing REST APIs and schemas for feature toggles and deployment rules.</li></ul></div>
+<div class="box"><h3>AI Intern, Cisco Networking Academy (AICTE)</h3><p>June to August 2026</p><ul><li>Completed training in AI/ML pipelines, exploratory data analysis and model evaluation.</li><li>Applied Python data libraries to structured machine learning assignments.</li></ul></div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<p><b>Languages:</b> Python, SQL, TypeScript, JavaScript, C++</p>
+<p><b>Web and mobile:</b> Django, Django REST Framework, FastAPI, React </p>
+<p><b>Machine learning and AI:</b> Pandas, NumPy, Scikit-learn, PyTorch, Transformers, NLP, LLM APIs, prompt engineering</p>
+<p><b>Databases:</b> MySQL, PostgreSQL, SQLite </p>
+<p><b>Tools:</b> Git, GitHub, Render, Vercel</p>
+</section>
+
+<section id="education">
+<h2>Education and Certifications</h2>
+<div class="box"><h3>B.Tech, Computer Science (Data Science)</h3><p>Lakshmi Narain College of Technology Excellence, Bhopal. CGPA 8.29/10. Expected June 2027.</p></div>
+<details><summary><h3>Certifications</h3></summary><div class="body"><ul>
+<li>AWS Academy Machine Learning Foundations</li><li>AWS Academy Data Engineering</li><li>Data Science with Python, Wipro TalentNext</li><li>Database Management System 1 and 2, Infosys Springboard</li><li>Generative AI, FutureSkills Prime (Nasscom)</li></ul></div></details>
+</section>
+
+<section id="achievements">
+<h2>Achievements</h2>
+<div class="box">
+  <ul>
+    <li><b>All India Rank 8:</b> National Entrepreneurship Challenge, IIT Bombay.</li>
+    <li><b>National Semifinalist:</b> Cognizant Technoverse Hackathon 2026, for a federated fraud detection architecture.</li>
+    <li><b>Finalist (4th Rank Public Leaderboard):</b> Anveshan DataSprint 2.0 (NLP track) with 0.842 Macro-F1 across 56 Hindi &amp; Hinglish intents.</li>
+    <li><b>Smart India Hackathon 2025:</b> Built the chat interface for Yatra Darshak, a tourist safety portal.</li>
+  </ul>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>I would be glad to hear about roles and collaborations. Write to umanshi121@gmail.com.</p>
+<div class="row" style="margin:12px 0 24px">
+  <button class="btn main" id="copy">Copy email address</button>
+  <a class="btn" href="https://github.com/Umanshiii" target="_blank" rel="noreferrer">GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/umanshiii/" target="_blank" rel="noreferrer">LinkedIn</a>
+  <a class="btn" href="https://leetcode.com/u/umanshi/" target="_blank" rel="noreferrer">LeetCode</a>
+  <a class="btn" href="https://www.hackerrank.com/umanshiii" target="_blank" rel="noreferrer">HackerRank</a>
+</div>
+<form id="form" class="box">
+<label>Your name<input id="n" required></label>
+<label>Message<textarea id="m" rows="4" required></textarea></label>
+<button class="btn main">Open email draft</button>
+</form>
+</section>
+</main>
+<footer class="wrap">Umanshi Gupta, Bhopal</footer>
+
+<script>
+const P=[
+["ScriptLens","Hindi and Hinglish intent classifier across 56 intents",["Python","PyTorch","Scikit-learn","React"],["Blends TF-IDF and Linear SVM with a fine-tuned MuRIL model.","0.842 Macro-F1, 4th on the public leaderboard at submission.","React frontend, deployed on Render and Vercel."],"https://github.com/Umanshiii/ScriptLens"],
+["Linked’Ink AI","LinkedIn post generation in the writer’s own tone",["Python","Django","React","TypeScript"],["Django REST Framework backend with a React and TypeScript interface.","Structured prompting to preserve writing style.","Uses the Cerebras Inference API, with SQLite storage."],"https://github.com/Umanshiii/Linkedin-Post-Generator"],
+["MealSync","Midday meal and student health monitoring",["Python","Django","TypeScript"],["Unifies school administration, health records and meal tracking through REST APIs.","Calculates BMI and shows nutrition trends on role-based dashboards."],"https://github.com/Umanshiii/MealSync"],
+["Business Entity Resolution","Record linkage for more than 12 million rows (Amazon ML Challenge)",["Python","Pandas","Scikit-learn"],["Multi-key hash blocking to reduce candidate comparisons.","Jaccard and Levenshtein features with a Random Forest classifier."],""],
+["OneSelf","Mobile app for cycle tracking and prediction",["Python","FastAPI","React Native"],["React Native and Expo frontend with a FastAPI backend.","MongoDB for user data."],"https://github.com/Umanshiii/Oneself-Period-Predictor"]];
+const $=id=>document.getElementById(id);
+$("list").innerHTML=P.map(p=>`<details><summary><div><h3>${p[0]}</h3><p>${p[1]}</p></div></summary><div class="body"><ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul><p class="tech"><b>Built with:</b> ${p[2].join(", ")}</p>${p[4]?`<a href="${p[4]}" target="_blank" rel="noreferrer">View repository</a>`:""}</div></details>`).join("");
+const items=[...$("list").children];
+function filter(t){
+  let n=0;
+  items.forEach((el,i)=>{const show=t==="All"||P[i][2].includes(t);el.hidden=!show;n+=show});
+  [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===t));
+  $("count").textContent=`Showing ${n} of ${P.length} projects`;
+}
+["All","Python","Django","FastAPI","React","React Native","TypeScript","Scikit-learn"].forEach(t=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>filter(t);$("filters").append(b);
+});
+filter("All");
+const links=[...document.querySelectorAll("nav a")];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -65% 0px"});
+document.querySelectorAll("section").forEach(s=>spy.observe(s));
+$("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText("umanshi121@gmail.com");b.textContent="Email copied"}catch{b.textContent="Copy failed, please select the address above"}};
+$("form").onsubmit=e=>{e.preventDefault();location.href=`mailto:umanshi121@gmail.com?subject=${encodeURIComponent("Portfolio enquiry from "+$("n").value)}&body=${encodeURIComponent($("m").value)}`};
+</script>
+</body>
+</html>
