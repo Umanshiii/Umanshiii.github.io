@@ -1,182 +1,1659 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Umanshi Gupta | Software Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#fdfbf7;
-  --card:#ffffff;
-  --ink:#1f2138;
-  --soft:#555060;
-  --accent:#8b3d5b;
-  --line:#ede6df;
-  --tint:#fbf5ed;
-  --highlight:#e89f6e;
-  --on:#ffffff;
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --bg:#15162a;
-    --card:#1e2038;
-    --ink:#f4efe8;
-    --soft:#cbc3d0;
-    --accent:#e89f6e;
-    --line:#383a58;
-    --tint:#33283c;
-    --highlight:#e89f6e;
-    --on:#1c1e3a;
-  }
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:400 18px/1.65 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.2}
-h1{font-size:clamp(2.6rem,7vw,4.2rem)}
-h2{font-size:2rem;margin-bottom:20px}
-h3{font-size:1.3rem}
-a{color:var(--accent)}
-p,li{color:var(--soft)}
-.wrap{max-width:960px;margin:auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:14px;white-space:nowrap}
-nav a{text-decoration:none;color:var(--soft);border-bottom:2px solid transparent}
-nav a.on{color:var(--ink);border-color:var(--accent);font-weight:600}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:center}
-.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:130px 130px 10px 10px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(139, 61, 91, 0.05)}
-.role{font-size:1.25rem;color:var(--accent);margin:8px 0 16px;font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn,.chip{font:600 0.95rem "Source Sans 3",sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:9px 18px;cursor:pointer;text-decoration:none;transition:all 0.15s ease}
-.btn.main,.chip[aria-pressed=true]{background:var(--accent);color:var(--on)}
-.chip{padding:5px 14px;border-color:var(--line);color:var(--ink);background:var(--card)}
-.btn:hover,.chip:hover{border-color:var(--accent);background:var(--tint)}
-.btn.main:hover{background:var(--accent);filter:brightness(1.08)}
-:focus-visible{outline:3px solid var(--highlight);outline-offset:2px}
-details,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;box-shadow:0 2px 8px rgba(31, 33, 56, 0.02)}
-summary{cursor:pointer;padding:20px 24px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font-size:1.8rem;color:var(--accent);line-height:1}
-details[open] summary::after{content:"−"}
-details[open]{border-color:var(--accent)}
-.body,.box{padding:0 24px 22px}.box{padding-top:22px}
-ul{padding-left:20px;margin:10px 0}
-.tech{font-size:.95rem;margin:10px 0}
-[hidden]{display:none!important}
-input,textarea{width:100%;font:inherit;padding:10px 12px;margin:4px 0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
-input:focus,textarea:focus{border-color:var(--accent);outline:none}
-footer{padding:28px 0;color:var(--soft)}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:240px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umanshi Gupta — Aspiring Machine Learning Engineer</title>
+  <meta name="description" content="Portfolio of Umanshi Gupta, Final-year Computer Science (Data Science) student building machine learning systems and full-stack applications." />
+
+  <!-- Google Fonts: Bebas Neue (Logo), Inter & Source Sans 3 (Headings & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            netflix: {
+              bg: '#141414',
+              surface: '#181818',
+              card: '#1F1F1F',
+              hover: '#262626',
+              red: '#E50914',
+              redHover: '#F40612',
+              muted: '#B3B3B3',
+            }
+          },
+          fontFamily: {
+            logo: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+            heading: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Source Sans 3"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 8px 24px rgba(0, 0, 0, 0.55)',
+            'card-hover': '0 18px 40px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.22)',
+            modal: '0 28px 70px rgba(0, 0, 0, 0.92)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --nf-bg: #141414;
+      --nf-surface: #181818;
+      --nf-card: #1F1F1F;
+      --nf-hover: #262626;
+      --nf-red: #E50914;
+      --nf-red-hover: #F40612;
+      --nf-white: #FFFFFF;
+      --nf-muted: #B3B3B3;
+      --nf-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html {
+      font-size: 17px;
+      background-color: var(--nf-bg);
+      color: var(--nf-white);
+      font-family: 'Source Sans 3', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--nf-bg);
+      color: var(--nf-white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible keyboard focus outlines */
+    :focus-visible {
+      outline: 2px solid #E50914 !important;
+      outline-offset: 3px !important;
+      border-radius: 6px;
+    }
+
+    /* Fixed navbar scroll transition */
+    .site-header {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(20, 20, 20, 0.45) 65%, rgba(20, 20, 20, 0) 100%);
+      transition: background-color 260ms ease, border-color 260ms ease, backdrop-filter 260ms ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(20, 20, 20, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hide scrollbars cleanly on horizontal rows */
+    .row-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .row-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Netflix card hover scale-up & elevation */
+    .nf-card {
+      scroll-snap-align: start;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 220ms ease,
+                  border-color 220ms ease;
+    }
+    .nf-card:hover,
+    .nf-card:focus-visible {
+      transform: scale(1.045);
+      background-color: #262626;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      z-index: 15;
+    }
+
+    /* Modal entrance animation */
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalPop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Print styles for Resume Modal */
+    @media print {
+      body > *:not(#resume-modal) {
+        display: none !important;
+      }
+      #resume-modal {
+        position: static !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #resume-modal .modal-panel {
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      #resume-modal * {
+        color: #111111 !important;
+        border-color: #cccccc !important;
+        background: transparent !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
-<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
-<main class="wrap">
-<section id="about" class="hero">
-<div>
-<h1>Umanshi Gupta</h1>
-<div class="role">Software Developer: Python, Full-Stack and Machine Learning</div>
-<p>I am a final-year Computer Science (Data Science) student in Bhopal. I build full-stack applications and machine learning systems, from LLM-powered tools to Hindi and Hinglish intent classification. I am open to software and ML roles.</p>
-<div class="row">
-  <a class="btn main" href="#projects">View my projects</a>
-  <a class="btn" href="https://github.com/Umanshiii" target="_blank" rel="noreferrer">GitHub</a>
-  <a class="btn" href="https://www.linkedin.com/in/umanshiii/" target="_blank" rel="noreferrer">LinkedIn</a>
-  <a class="btn" href="https://leetcode.com/u/umanshi/" target="_blank" rel="noreferrer">LeetCode</a>
-  <a class="btn" href="https://www.hackerrank.com/umanshiii" target="_blank" rel="noreferrer">HackerRank</a>
-</div>
-</div>
-<img src="WhatsApp Image 2026-09-25 at 9.51.35 PM.jpeg" alt="Portrait of Umanshi Gupta" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/175827520?v=4'">
-</section>
+<body class="bg-netflix-bg text-white min-h-screen selection:bg-netflix-red/40 selection:text-white">
 
-<section id="projects">
-<h2>Projects</h2>
-<p>Choose a technology to see where I used it, then open a project for details.</p>
-<div class="row" id="filters" style="margin:14px 0 8px"></div>
-<p id="count" aria-live="polite" class="tech"></p>
-<div id="list"></div>
-</section>
+  <!-- Screen reader live announcements -->
+  <div id="sr-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-<section id="experience">
-<h2>Experience</h2>
-<div class="box"><h3>Python Developer Intern, Infosys Springboard</h3><p>Virtual internship, September 2026 to present</p><ul><li>Building a Feature Management System with release control assistance using Python and FastAPI.</li><li>Designing and testing REST APIs and schemas for feature toggles and deployment rules.</li></ul></div>
-<div class="box"><h3>AI Intern, Cisco Networking Academy (AICTE)</h3><p>June to August 2026</p><ul><li>Completed training in AI/ML pipelines, exploratory data analysis and model evaluation.</li><li>Applied Python data libraries to structured machine learning assignments.</li></ul></div>
-</section>
+  <!-- ===================================================================== -->
+  <!-- FIXED NETFLIX-STYLE TOP NAVIGATION BAR                                -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+      <!-- Left: Logo + Nav -->
+      <div class="flex items-center gap-8 lg:gap-10">
+        <a
+          href="#home"
+          class="font-logo text-netflix-red hover:text-netflix-redHover text-2xl sm:text-3xl tracking-[0.08em] leading-none transition-colors whitespace-nowrap"
+        >
+          UMANSHI GUPTA
+        </a>
 
-<section id="skills">
-<h2>Skills</h2>
-<p><b>Languages:</b> Python, SQL, TypeScript, JavaScript, C++</p>
-<p><b>Web and mobile:</b> Django, Django REST Framework, FastAPI, React </p>
-<p><b>Machine learning and AI:</b> Pandas, NumPy, Scikit-learn, PyTorch, Transformers, NLP, LLM APIs, prompt engineering</p>
-<p><b>Databases:</b> MySQL, PostgreSQL, SQLite </p>
-<p><b>Tools:</b> Git, GitHub, Render, Vercel</p>
-</section>
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-[16px] font-medium text-netflix-muted">
+          <a href="#home" class="hover:text-white transition-colors py-1">Home</a>
+          <a href="#row-projects" class="hover:text-white transition-colors py-1">Projects</a>
+          <a href="#row-experience" class="hover:text-white transition-colors py-1">Experience</a>
+          <a href="#row-skills" class="hover:text-white transition-colors py-1">Skills</a>
+          <a href="#contact" class="hover:text-white transition-colors py-1">Contact</a>
+        </nav>
+      </div>
 
-<section id="education">
-<h2>Education and Certifications</h2>
-<div class="box"><h3>B.Tech, Computer Science (Data Science)</h3><p>Lakshmi Narain College of Technology Excellence, Bhopal. CGPA 8.29/10. Expected June 2027.</p></div>
-<details><summary><h3>Certifications</h3></summary><div class="body"><ul>
-<li>AWS Academy Machine Learning Foundations</li><li>AWS Academy Data Engineering</li><li>Data Science with Python, Wipro TalentNext</li><li>Database Management System 1 and 2, Infosys Springboard</li><li>Generative AI, FutureSkills Prime (Nasscom)</li></ul></div></details>
-</section>
+      <!-- Right: 3-Option Resume Dropdown + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <div class="relative" id="resume-dropdown-wrapper">
+          <button
+            type="button"
+            id="resume-dropdown-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="resume-dropdown-menu"
+            class="inline-flex items-center gap-2 bg-netflix-red hover:bg-netflix-redHover text-white font-heading font-semibold text-sm sm:text-[15px] px-4 py-2 rounded-md transition-colors shadow-md"
+          >
+            <span>Resume</span>
+            <svg id="resume-chevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
 
-<section id="achievements">
-<h2>Achievements</h2>
-<div class="box">
-  <ul>
-    <li><b>All India Rank 8:</b> National Entrepreneurship Challenge, IIT Bombay.</li>
-    <li><b>National Semifinalist:</b> Cognizant Technoverse Hackathon 2026, for a federated fraud detection architecture.</li>
-    <li><b>Finalist (4th Rank Public Leaderboard):</b> Anveshan DataSprint 2.0 (NLP track) with 0.842 Macro-F1 across 56 Hindi &amp; Hinglish intents.</li>
-    <li><b>Smart India Hackathon 2025:</b> Built the chat interface for Yatra Darshak, a tourist safety portal.</li>
-  </ul>
-</div>
-</section>
+          <!-- Accessible Dropdown Menu (3 Full-Form Options) -->
+          <div
+            id="resume-dropdown-menu"
+            role="menu"
+            aria-labelledby="resume-dropdown-btn"
+            class="hidden absolute right-0 mt-2.5 w-72 sm:w-80 bg-netflix-surface border border-white/15 rounded-lg shadow-modal py-2 z-50"
+          >
+            <p class="px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-netflix-muted font-heading font-semibold border-b border-white/10 mb-1">
+              Select Resume Track
+            </p>
+            <button
+              type="button"
+              role="menuitem"
+              data-resume-track="aiml"
+              class="resume-track-option w-full text-left px-4 py-2.5 text-[15px] text-white hover:bg-netflix-hover focus:bg-netflix-hover transition-colors flex items-center justify-between gap-2"
+            >
+              <span>Artificial Intelligence &amp; Machine Learning</span>
+              <span class="text-netflix-red text-xs font-semibold">View</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-resume-track="datascience"
+              class="resume-track-option w-full text-left px-4 py-2.5 text-[15px] text-white hover:bg-netflix-hover focus:bg-netflix-hover transition-colors flex items-center justify-between gap-2"
+            >
+              <span>Data Science</span>
+              <span class="text-netflix-red text-xs font-semibold">View</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-resume-track="swe"
+              class="resume-track-option w-full text-left px-4 py-2.5 text-[15px] text-white hover:bg-netflix-hover focus:bg-netflix-hover transition-colors flex items-center justify-between gap-2"
+            >
+              <span>Software Engineer</span>
+              <span class="text-netflix-red text-xs font-semibold">View</span>
+            </button>
+          </div>
+        </div>
 
-<section id="contact">
-<h2>Contact</h2>
-<p>I would be glad to hear about roles and collaborations. Write to umanshi121@gmail.com.</p>
-<div class="row" style="margin:12px 0 24px">
-  <button class="btn main" id="copy">Copy email address</button>
-  <a class="btn" href="https://github.com/Umanshiii" target="_blank" rel="noreferrer">GitHub</a>
-  <a class="btn" href="https://www.linkedin.com/in/umanshiii/" target="_blank" rel="noreferrer">LinkedIn</a>
-  <a class="btn" href="https://leetcode.com/u/umanshi/" target="_blank" rel="noreferrer">LeetCode</a>
-  <a class="btn" href="https://www.hackerrank.com/umanshiii" target="_blank" rel="noreferrer">HackerRank</a>
-</div>
-<form id="form" class="box">
-<label>Your name<input id="n" required></label>
-<label>Message<textarea id="m" rows="4" required></textarea></label>
-<button class="btn main">Open email draft</button>
-</form>
-</section>
-</main>
-<footer class="wrap">Umanshi Gupta, Bhopal</footer>
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-white bg-white/10 hover:bg-white/20 border border-white/15"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
-<script>
-const P=[
-["ScriptLens","Hindi and Hinglish intent classifier across 56 intents",["Python","PyTorch","Scikit-learn","React"],["Blends TF-IDF and Linear SVM with a fine-tuned MuRIL model.","0.842 Macro-F1, 4th on the public leaderboard at submission.","React frontend, deployed on Render and Vercel."],"https://github.com/Umanshiii/ScriptLens"],
-["Linked’Ink AI","LinkedIn post generation in the writer’s own tone",["Python","Django","React","TypeScript"],["Django REST Framework backend with a React and TypeScript interface.","Structured prompting to preserve writing style.","Uses the Cerebras Inference API, with SQLite storage."],"https://github.com/Umanshiii/Linkedin-Post-Generator"],
-["MealSync","Midday meal and student health monitoring",["Python","Django","TypeScript"],["Unifies school administration, health records and meal tracking through REST APIs.","Calculates BMI and shows nutrition trends on role-based dashboards."],"https://github.com/Umanshiii/MealSync"],
-["Business Entity Resolution","Record linkage for more than 12 million rows (Amazon ML Challenge)",["Python","Pandas","Scikit-learn"],["Multi-key hash blocking to reduce candidate comparisons.","Jaccard and Levenshtein features with a Random Forest classifier."],""],
-["OneSelf","Mobile app for cycle tracking and prediction",["Python","FastAPI","React Native"],["React Native and Expo frontend with a FastAPI backend.","MongoDB for user data."],"https://github.com/Umanshiii/Oneself-Period-Predictor"]];
-const $=id=>document.getElementById(id);
-$("list").innerHTML=P.map(p=>`<details><summary><div><h3>${p[0]}</h3><p>${p[1]}</p></div></summary><div class="body"><ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul><p class="tech"><b>Built with:</b> ${p[2].join(", ")}</p>${p[4]?`<a href="${p[4]}" target="_blank" rel="noreferrer">View repository</a>`:""}</div></details>`).join("");
-const items=[...$("list").children];
-function filter(t){
-  let n=0;
-  items.forEach((el,i)=>{const show=t==="All"||P[i][2].includes(t);el.hidden=!show;n+=show});
-  [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===t));
-  $("count").textContent=`Showing ${n} of ${P.length} projects`;
-}
-["All","Python","Django","FastAPI","React","React Native","TypeScript","Scikit-learn"].forEach(t=>{
-  const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>filter(t);$("filters").append(b);
-});
-filter("All");
-const links=[...document.querySelectorAll("nav a")];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -65% 0px"});
-document.querySelectorAll("section").forEach(s=>spy.observe(s));
-$("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText("umanshi121@gmail.com");b.textContent="Email copied"}catch{b.textContent="Copy failed, please select the address above"}};
-$("form").onsubmit=e=>{e.preventDefault();location.href=`mailto:umanshi121@gmail.com?subject=${encodeURIComponent("Portfolio enquiry from "+$("n").value)}&body=${encodeURIComponent($("m").value)}`};
-</script>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-netflix-surface/95 backdrop-blur-md border-t border-white/10 px-5 py-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-1.5 text-base font-medium">
+        <a href="#home" class="mobile-nav-link py-2 px-3 rounded-md text-white hover:bg-netflix-hover">Home</a>
+        <a href="#row-projects" class="mobile-nav-link py-2 px-3 rounded-md text-white hover:bg-netflix-hover">Projects</a>
+        <a href="#row-experience" class="mobile-nav-link py-2 px-3 rounded-md text-white hover:bg-netflix-hover">Experience</a>
+        <a href="#row-skills" class="mobile-nav-link py-2 px-3 rounded-md text-white hover:bg-netflix-hover">Skills</a>
+        <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-md text-white hover:bg-netflix-hover">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main id="home">
+
+    <!-- =================================================================== -->
+    <!-- FULL-WIDTH NETFLIX BILLBOARD HERO BANNER (INTRO)               -->
+    <!-- =================================================================== -->
+    <section class="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-end pt-24 pb-14 sm:pb-20 overflow-hidden">
+      <!-- Cinematic Dark-Red / Obsidian Inline SVG Backdrop -->
+      <div class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroBase" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0B0B0D" />
+              <stop offset="48%" stop-color="#190B0E" />
+              <stop offset="100%" stop-color="#0D111A" />
+            </linearGradient>
+            <radialGradient id="heroRedGlow" cx="72%" cy="34%" r="55%">
+              <stop offset="0%" stop-color="#E50914" stop-opacity="0.34" />
+              <stop offset="45%" stop-color="#8B0000" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="heroBlueGlow" cx="85%" cy="72%" r="42%">
+              <stop offset="0%" stop-color="#2563EB" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="waveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E50914" stop-opacity="0" />
+              <stop offset="50%" stop-color="#E50914" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+
+          <rect width="1600" height="820" fill="url(#heroBase)" />
+          <rect width="1600" height="820" fill="url(#heroRedGlow)" />
+          <rect width="1600" height="820" fill="url(#heroBlueGlow)" />
+
+          <!-- Subtle Perspective Grid -->
+          <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+            <line x1="0" y1="160" x2="1600" y2="160" />
+            <line x1="0" y1="320" x2="1600" y2="320" />
+            <line x1="0" y1="480" x2="1600" y2="480" />
+            <line x1="0" y1="640" x2="1600" y2="640" />
+            <line x1="320" y1="0" x2="320" y2="820" />
+            <line x1="640" y1="0" x2="640" y2="820" />
+            <line x1="960" y1="0" x2="960" y2="820" />
+            <line x1="1280" y1="0" x2="1280" y2="820" />
+          </g>
+
+          <!-- Neural Signal Waves (Right Side Visual) -->
+          <g fill="none">
+            <path d="M580 540 C 760 400, 920 620, 1120 420 C 1280 260, 1420 340, 1600 220" stroke="url(#waveStroke)" stroke-width="2.5" />
+            <path d="M620 600 C 810 470, 960 660, 1170 470 C 1330 330, 1450 400, 1600 290" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+            <path d="M700 470 C 880 340, 1020 530, 1220 350 C 1360 220, 1480 260, 1600 160" stroke="rgba(229,9,20,0.32)" stroke-width="1.5" stroke-dasharray="6 8" />
+          </g>
+
+          <!-- Neural Classification Nodes & Hindi/Latin Script Motifs -->
+          <g transform="translate(1020, 175)">
+            <circle cx="180" cy="180" r="155" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+            <circle cx="180" cy="180" r="105" fill="none" stroke="rgba(229,9,20,0.3)" stroke-width="1.2" stroke-dasharray="5 7" />
+            <circle cx="180" cy="180" r="52" fill="rgba(229,9,20,0.12)" stroke="rgba(229,9,20,0.65)" stroke-width="1.5" />
+
+            <!-- Connected Nodes -->
+            <line x1="40" y1="120" x2="180" y2="180" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+            <line x1="330" y1="100" x2="180" y2="180" stroke="rgba(229,9,20,0.45)" stroke-width="1.2" />
+            <line x1="310" y1="295" x2="180" y2="180" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+            <line x1="65" y1="290" x2="180" y2="180" stroke="rgba(229,9,20,0.35)" stroke-width="1.2" />
+
+            <circle cx="40" cy="120" r="6" fill="#FFFFFF" fill-opacity="0.7" />
+            <circle cx="330" cy="100" r="7" fill="#E50914" />
+            <circle cx="310" cy="295" r="6" fill="#FFFFFF" fill-opacity="0.7" />
+            <circle cx="65" cy="290" r="5" fill="#E50914" fill-opacity="0.85" />
+            <circle cx="180" cy="180" r="8" fill="#FFFFFF" />
+
+            <!-- Script Motifs (Devanagari + Latin) -->
+            <text x="155" y="191" fill="#FFFFFF" fill-opacity="0.9" font-family="Inter, sans-serif" font-size="28" font-weight="700">अ</text>
+            <text x="295" y="80" fill="#FFFFFF" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="18" font-weight="600">Aa</text>
+            <text x="10" y="98" fill="#E50914" fill-opacity="0.75" font-family="Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="2">56 INTENTS</text>
+          </g>
+        </svg>
+
+        <!-- Cinematic Vignettes fading cleanly into #141414 -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/75 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#141414] via-[#141414]/85 to-transparent"></div>
+      </div>
+
+      <!-- Foreground Hero Content -->
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div class="max-w-2xl">
+          <p class="font-heading text-xs sm:text-sm uppercase tracking-[0.18em] text-netflix-red font-bold mb-3">
+            Aspiring Machine Learning Engineer
+          </p>
+          <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-5">
+            Umanshi Gupta
+          </h1>
+          <p class="text-lg sm:text-xl text-white/95 leading-relaxed mb-8 max-w-xl">
+            Final-year Computer Science (Data Science) student building machine learning systems and full-stack applications. Open to ML and software roles.
+          </p>
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <a href="#row-projects" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-white/85 text-black font-heading font-bold text-base px-6 py-3 rounded-md transition-colors shadow-lg">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+              <span>View projects</span>
+            </a>
+            <a href="https://github.com/Umanshiii" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#6D6D6E]/70 hover:bg-[#6D6D6E]/50 text-white font-heading font-semibold text-base px-6 py-3 rounded-md transition-colors backdrop-blur-sm">GitHub</a>
+            <a href="https://www.linkedin.com/in/umanshiii/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#6D6D6E]/70 hover:bg-[#6D6D6E]/50 text-white font-heading font-semibold text-base px-6 py-3 rounded-md transition-colors backdrop-blur-sm">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DYNAMIC "CONTINUE EXPLORING" ROW (SHOWN AFTER OPENING ANY CARD)     -->
+    <!-- =================================================================== -->
+    <section
+      id="continue-exploring-section"
+      class="hidden max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-4"
+      aria-labelledby="continue-exploring-heading"
+    >
+      <div class="flex items-center justify-between gap-4 mb-3">
+        <h2 id="continue-exploring-heading" class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Continue Exploring
+        </h2>
+        <div class="hidden md:flex items-center gap-2">
+          <button
+            type="button"
+            data-scroll-target="continue-exploring-track"
+            data-scroll-dir="-1"
+            class="row-arrow-btn w-9 h-9 rounded-md bg-netflix-card hover:bg-netflix-hover border border-white/15 text-white flex items-center justify-center transition-colors"
+            aria-label="Scroll Continue Exploring left"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button
+            type="button"
+            data-scroll-target="continue-exploring-track"
+            data-scroll-dir="1"
+            class="row-arrow-btn w-9 h-9 rounded-md bg-netflix-card hover:bg-netflix-hover border border-white/15 text-white flex items-center justify-center transition-colors"
+            aria-label="Scroll Continue Exploring right"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="continue-exploring-track" class="row-scroll flex gap-4 sm:gap-5 overflow-x-auto py-3 px-1 -mx-1"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PORTFOLIO HORIZONTAL ROWS                                           -->
+    <!-- =================================================================== -->
+    <div id="portfolio-rows-container" class="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-12">
+      <!-- Rows are injected cleanly via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT END SCREEN ("GET IN TOUCH")                                   -->
+  <!-- ===================================================================== -->
+  <footer
+    id="contact"
+    class="mt-14 border-t border-white/10 bg-gradient-to-b from-[#141414] via-[#101010] to-[#080808]"
+  >
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-24 text-center">
+      <p class="font-heading text-xs sm:text-sm uppercase tracking-[0.22em] text-netflix-red font-bold mb-3">
+        CONTACT
+      </p>
+      <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+        Get in touch
+      </h2>
+      <p class="text-netflix-muted text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+        Final-year Computer Science (Data Science) student open to machine learning and software engineering roles.
+      </p>
+
+      <!-- Email Bar + Copy Button -->
+      <div class="inline-flex flex-col sm:flex-row items-center gap-3 bg-netflix-surface border border-white/15 rounded-xl p-3 sm:pl-6 sm:pr-3 mb-8 shadow-card max-w-full">
+        <a
+          href="mailto:umanshi121@gmail.com"
+          class="font-heading text-lg sm:text-xl font-semibold text-white hover:text-netflix-red transition-colors break-all"
+        >
+          umanshi121@gmail.com
+        </a>
+        <button
+          type="button"
+          id="copy-email-btn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-netflix-red hover:bg-netflix-redHover text-white font-heading font-semibold text-sm sm:text-base px-5 py-2.5 rounded-md transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copy-email-label">Copy email</span>
+        </button>
+      </div>
+
+      <!-- GitHub & LinkedIn Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="https://github.com/Umanshiii"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-netflix-card hover:bg-netflix-hover border border-white/15 hover:border-white/35 text-white font-heading font-semibold text-base px-6 py-3 rounded-md transition-colors"
+        >
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/umanshiii/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-netflix-card hover:bg-netflix-hover border border-white/15 hover:border-white/35 text-white font-heading font-semibold text-base px-6 py-3 rounded-md transition-colors"
+        >
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <p class="text-sm text-netflix-muted/70 mt-14">
+        Umanshi Gupta · B.Tech Computer Science (Data Science), Lakshmi Narain College of Technology Excellence, Bhopal
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- NETFLIX-STYLE DETAIL MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="detail-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-netflix-surface border border-white/15 rounded-xl shadow-modal">
+      <!-- Top Graphic Banner -->
+      <div class="relative w-full aspect-[16/8] bg-black overflow-hidden">
+        <div id="modal-banner-art" class="w-full h-full"></div>
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#181818] to-transparent"></div>
+        <button
+          type="button"
+          id="close-detail-modal"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#141414]/85 hover:bg-[#141414] border border-white/20 text-white flex items-center justify-center transition-colors"
+          aria-label="Close details"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 -mt-4 relative z-10">
+        <p id="modal-category" class="font-heading text-xs uppercase tracking-[0.18em] text-netflix-red font-bold mb-2"></p>
+        <h2 id="modal-title" class="font-heading text-2xl sm:text-3xl font-bold text-white mb-1.5"></h2>
+        <p id="modal-subtitle" class="text-sm sm:text-base text-netflix-muted mb-5 hidden"></p>
+
+        <div id="modal-body" class="text-white/95 text-base sm:text-lg leading-relaxed space-y-3.5 mb-6"></div>
+
+        <!-- Tags -->
+        <div id="modal-tags" class="hidden flex flex-wrap gap-2 mb-6"></div>
+
+        <!-- External Links (ONLY rendered where URLs exist) -->
+        <div id="modal-links" class="hidden flex flex-wrap items-center gap-3 pt-5 border-t border-white/10"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAILORED PRINTABLE RESUME MODAL (3 TRACKS)                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="resume-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resume-modal-title"
+  >
+    <div class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-netflix-surface border border-white/15 rounded-xl p-6 sm:p-9 shadow-modal">
+      <!-- Top Controls -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+        <div>
+          <p class="font-heading text-xs uppercase tracking-[0.18em] text-netflix-red font-bold">Resume Track</p>
+          <p id="resume-track-badge" class="font-heading text-base font-semibold text-white mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            id="print-resume-btn"
+            class="inline-flex items-center gap-2 bg-white hover:bg-white/85 text-black font-heading font-bold text-sm px-4 py-2 rounded-md transition-colors"
+          >
+            Print / Save PDF
+          </button>
+          <button
+            type="button"
+            id="close-resume-modal"
+            class="w-10 h-10 rounded-full bg-netflix-card hover:bg-netflix-hover border border-white/15 text-white flex items-center justify-center transition-colors"
+            aria-label="Close resume"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamically Rendered Resume Content (Strictly Verified Content Only) -->
+      <div id="resume-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. CUSTOM 16:9 CINEMATIC INLINE SVG ARTWORK FACTORY
+       * ------------------------------------------------------------------- */
+      function getArtworkSVG(key) {
+        const art = {
+          'proj-scriptlens': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-sl" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E070A"/>
+                  <stop offset="55%" stop-color="#4A0A12"/>
+                  <stop offset="100%" stop-color="#0E1320"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-sl)"/>
+              <path d="M0 190 C 90 120, 180 230, 270 150 C 340 85, 410 140, 480 75" fill="none" stroke="#E50914" stroke-width="2.5" stroke-opacity="0.8"/>
+              <path d="M0 220 C 110 160, 200 250, 300 175 C 370 125, 430 170, 480 120" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.22"/>
+              <circle cx="270" cy="150" r="46" fill="rgba(229,9,20,0.14)" stroke="rgba(229,9,20,0.6)" stroke-width="1.5"/>
+              <circle cx="270" cy="150" r="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+              <text x="258" y="159" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="24" font-weight="700">अ</text>
+              <text x="28" y="46" fill="rgba(255,255,255,0.6)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">HINDI · HINGLISH · 56 INTENTS</text>
+              <text x="348" y="238" fill="#E50914" font-family="Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="1">0.842 F1</text>
+            </svg>`,
+
+          'proj-entity': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-er" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0A1324"/>
+                  <stop offset="55%" stop-color="#132544"/>
+                  <stop offset="100%" stop-color="#1A0E16"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-er)"/>
+              <g stroke="rgba(96,165,250,0.38)" stroke-width="1.5">
+                <line x1="95" y1="105" x2="215" y2="140"/>
+                <line x1="95" y1="190" x2="215" y2="140"/>
+                <line x1="215" y1="140" x2="345" y2="95"/>
+                <line x1="215" y1="140" x2="365" y2="185"/>
+                <line x1="345" y1="95" x2="365" y2="185" stroke-dasharray="4 4"/>
+              </g>
+              <circle cx="95" cy="105" r="10" fill="#60A5FA"/>
+              <circle cx="95" cy="190" r="8" fill="#93C5FD"/>
+              <circle cx="215" cy="140" r="15" fill="#E50914" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="345" cy="95" r="11" fill="#3B82F6"/>
+              <circle cx="365" cy="185" r="9" fill="#60A5FA"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">RECORD LINKAGE · 12M+ ROWS</text>
+            </svg>`,
+
+          'proj-linkedink': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-li" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#140D24"/>
+                  <stop offset="55%" stop-color="#281642"/>
+                  <stop offset="100%" stop-color="#141414"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-li)"/>
+              <rect x="46" y="76" width="210" height="132" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+              <rect x="64" y="98" width="120" height="8" rx="4" fill="#E50914"/>
+              <rect x="64" y="118" width="170" height="6" rx="3" fill="rgba(255,255,255,0.45)"/>
+              <rect x="64" y="134" width="150" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+              <rect x="64" y="150" width="160" height="6" rx="3" fill="rgba(255,255,255,0.22)"/>
+              <g stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round">
+                <line x1="305" y1="142" x2="305" y2="142"/>
+                <line x1="322" y1="122" x2="322" y2="162"/>
+                <line x1="339" y1="104" x2="339" y2="180"/>
+                <line x1="356" y1="116" x2="356" y2="168"/>
+                <line x1="373" y1="92" x2="373" y2="192"/>
+                <line x1="390" y1="120" x2="390" y2="164"/>
+                <line x1="407" y1="132" x2="407" y2="152"/>
+              </g>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">TONE-PRESERVING AI · FULL-STACK</text>
+            </svg>`,
+
+          'proj-mealsync': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-ms" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#071B1A"/>
+                  <stop offset="55%" stop-color="#0D3330"/>
+                  <stop offset="100%" stop-color="#141414"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-ms)"/>
+              <polyline points="20,170 110,170 135,120 165,205 195,145 225,170 460,170" fill="none" stroke="#2DD4BF" stroke-width="2.8" stroke-linejoin="round"/>
+              <g fill="rgba(45,212,191,0.22)" stroke="rgba(45,212,191,0.55)">
+                <rect x="275" y="105" width="24" height="50" rx="4"/>
+                <rect x="312" y="85" width="24" height="70" rx="4"/>
+                <rect x="349" y="115" width="24" height="40" rx="4"/>
+                <rect x="386" y="72" width="24" height="83" rx="4" fill="rgba(229,9,20,0.45)" stroke="#E50914"/>
+              </g>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">HEALTH TELEMETRY · DASHBOARDS</text>
+            </svg>`,
+
+          'proj-oneself': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-os" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#220A16"/>
+                  <stop offset="100%" stop-color="#141414"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-os)"/>
+              <circle cx="240" cy="145" r="62" fill="none" stroke="rgba(244,114,182,0.35)" stroke-width="10"/>
+              <path d="M240 83 A 62 62 0 1 1 182 168" fill="none" stroke="#E50914" stroke-width="10" stroke-linecap="round"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">OTHER WORK</text>
+            </svg>`,
+
+          'exp-infosys': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-inf" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0D1626"/>
+                  <stop offset="100%" stop-color="#1A0B0E"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-inf)"/>
+              <g stroke="rgba(255,255,255,0.16)" fill="rgba(255,255,255,0.05)">
+                <rect x="44" y="88" width="125" height="96" rx="10"/>
+                <rect x="195" y="88" width="125" height="96" rx="10" stroke="#E50914"/>
+                <rect x="346" y="88" width="90" height="96" rx="10"/>
+              </g>
+              <rect x="220" y="126" width="74" height="22" rx="11" fill="#E50914"/>
+              <circle cx="282" cy="137" r="8" fill="#FFFFFF"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">FASTAPI · FEATURE FLAGS</text>
+            </svg>`,
+
+          'exp-cisco': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-cis" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#081C2B"/>
+                  <stop offset="100%" stop-color="#141414"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-cis)"/>
+              <g stroke="#38BDF8" stroke-width="2" fill="none">
+                <rect x="52" y="114" width="76" height="44" rx="8"/>
+                <rect x="202" y="114" width="76" height="44" rx="8" stroke="#E50914"/>
+                <rect x="352" y="114" width="76" height="44" rx="8"/>
+                <line x1="128" y1="136" x2="202" y2="136"/>
+                <line x1="278" y1="136" x2="352" y2="136"/>
+              </g>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">AI / ML PIPELINES · EDA</text>
+            </svg>`,
+
+          'about-education': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-edu" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1B1012"/>
+                  <stop offset="50%" stop-color="#291216"/>
+                  <stop offset="100%" stop-color="#10131C"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-edu)"/>
+              <polygon points="240,78 360,126 240,174 120,126" fill="rgba(229,9,20,0.16)" stroke="#E50914" stroke-width="2"/>
+              <path d="M168 148 V 192 C 168 206, 312 206, 312 192 V 148" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">B.TECH CSE (DATA SCIENCE) · 8.29 CGPA</text>
+            </svg>`,
+
+          'skill-languages': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="480" height="270" fill="#161822"/>
+              <path d="M0 0 L480 270" stroke="rgba(229,9,20,0.22)" stroke-width="80"/>
+              <text x="152" y="162" fill="#FFFFFF" fill-opacity="0.88" font-family="Inter, sans-serif" font-size="68" font-weight="800">&lt;/&gt;</text>
+              <text x="28" y="46" fill="rgba(255,255,255,0.6)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">PYTHON · SQL · TYPESCRIPT · C++</text>
+            </svg>`,
+
+          'skill-ml': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="480" height="270" fill="#1C0C10"/>
+              <circle cx="240" cy="145" r="78" fill="none" stroke="rgba(229,9,20,0.4)" stroke-width="1.5"/>
+              <circle cx="240" cy="145" r="46" fill="rgba(229,9,20,0.16)" stroke="#E50914" stroke-width="1.5"/>
+              <circle cx="240" cy="145" r="10" fill="#FFFFFF"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">PYTORCH · TRANSFORMERS · NLP</text>
+            </svg>`,
+
+          'skill-web': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="480" height="270" fill="#101824"/>
+              <rect x="60" y="76" width="240" height="146" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
+              <rect x="325" y="96" width="90" height="126" rx="12" fill="rgba(229,9,20,0.14)" stroke="#E50914"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">DJANGO · FASTAPI · REACT</text>
+            </svg>`,
+
+          'skill-db': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="480" height="270" fill="#14181E"/>
+              <g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2">
+                <ellipse cx="240" cy="100" rx="74" ry="20" fill="rgba(229,9,20,0.2)" stroke="#E50914"/>
+                <path d="M166 100 V 145 C 166 156, 314 156, 314 145 V 100"/>
+                <path d="M166 145 V 190 C 166 201, 314 201, 314 190 V 145"/>
+              </g>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">POSTGRESQL · MONGODB · VERCEL</text>
+            </svg>`,
+
+          'achievement-default': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-ach" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E0B0D"/>
+                  <stop offset="100%" stop-color="#12141C"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-ach)"/>
+              <polygon points="240,76 258,124 310,124 268,154 284,202 240,172 196,202 212,154 170,124 222,124" fill="rgba(229,9,20,0.22)" stroke="#E50914" stroke-width="2"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">NATIONAL RECOGNITION</text>
+            </svg>`,
+
+          'cert-default': `
+            <svg class="w-full h-full object-cover" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g-cert" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#111622"/>
+                  <stop offset="100%" stop-color="#1A1214"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#g-cert)"/>
+              <rect x="110" y="76" width="260" height="136" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.22)"/>
+              <circle cx="330" cy="176" r="22" fill="#E50914"/>
+              <polyline points="320,176 327,183 341,169" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="138" y1="116" x2="290" y2="116" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="138" y1="140" x2="250" y2="140" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="round"/>
+              <text x="28" y="46" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2">VERIFIED CERTIFICATION</text>
+            </svg>`
+        };
+
+        return art[key] || art['cert-default'];
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. PORTFOLIO DATA (STRICTLY PROVIDED CONTENT ONLY)
+       * ------------------------------------------------------------------- */
+      const ITEMS = {
+        'proj-scriptlens': {
+          id: 'proj-scriptlens',
+          artKey: 'proj-scriptlens',
+          category: 'Machine Learning',
+          title: 'ScriptLens',
+          summary: '56-intent Hindi and Hinglish classifier using TF-IDF + Linear SVM and fine-tuned MuRIL. 0.842 Macro-F1.',
+          details: [
+            '56-intent Hindi and Hinglish classifier using TF-IDF + Linear SVM and fine-tuned MuRIL.',
+            '0.842 Macro-F1.'
+          ],
+          tags: ['TF-IDF', 'Linear SVM', 'MuRIL', '0.842 Macro-F1'],
+          links: [
+            { label: 'View live demo', url: 'https://script-lens.vercel.app/', primary: true },
+            { label: 'View code', url: 'https://github.com/Umanshiii/ScriptLens', primary: false }
+          ]
+        },
+        'proj-entity': {
+          id: 'proj-entity',
+          artKey: 'proj-entity',
+          category: 'Machine Learning',
+          title: 'Business Entity Resolution',
+          summary: 'Amazon ML Challenge, team of two with Shivika Bhawsar. Record linkage on 12M+ rows using blocking and a Random Forest classifier.',
+          details: [
+            'Amazon ML Challenge, team of two with Shivika Bhawsar.',
+            'Record linkage on 12M+ rows using blocking and a Random Forest classifier.'
+          ],
+          tags: ['Amazon ML Challenge', '12M+ Rows', 'Blocking', 'Random Forest'],
+          links: [
+            { label: 'View code', url: 'https://github.com/shivika030/Masterminds', primary: true }
+          ]
+        },
+        'proj-linkedink': {
+          id: 'proj-linkedink',
+          artKey: 'proj-linkedink',
+          category: 'Full-Stack',
+          title: "Linked'Ink AI",
+          summary: "LinkedIn post generator that preserves the writer's tone. Django, React, TypeScript, SQLite, Cerebras API.",
+          details: [
+            "LinkedIn post generator that preserves the writer's tone.",
+            'Django, React, TypeScript, SQLite, Cerebras API.'
+          ],
+          tags: ['Django', 'React', 'TypeScript', 'SQLite', 'Cerebras API'],
+          links: [
+            { label: 'View live demo', url: 'https://linkedink-ai-post-generator.vercel.app/', primary: true },
+            { label: 'View code', url: 'https://github.com/Umanshiii/Linkedin-Post-Generator', primary: false }
+          ]
+        },
+        'proj-mealsync': {
+          id: 'proj-mealsync',
+          artKey: 'proj-mealsync',
+          category: 'Full-Stack',
+          title: 'MealSync',
+          summary: 'Midday meal and student health monitoring with BMI calculation and role-based dashboards. Django REST Framework, TypeScript.',
+          details: [
+            'Midday meal and student health monitoring with BMI calculation and role-based dashboards.',
+            'Django REST Framework, TypeScript.'
+          ],
+          tags: ['Django REST Framework', 'TypeScript', 'BMI Calculation'],
+          links: [
+            { label: 'View code', url: 'https://github.com/Umanshiii/MealSync', primary: true }
+          ]
+        },
+        'proj-oneself': {
+          id: 'proj-oneself',
+          artKey: 'proj-oneself',
+          compact: true,
+          category: 'Other Work',
+          title: 'OneSelf',
+          summary: 'Cycle tracking app.',
+          details: ['Cycle tracking app.'],
+          tags: ['Other Work'],
+          links: [
+            { label: 'View code', url: 'https://github.com/Umanshiii/Oneself-Period-Predictor', primary: true }
+          ]
+        },
+
+        // Experience & Education
+        'exp-infosys': {
+          id: 'exp-infosys',
+          artKey: 'exp-infosys',
+          category: 'Experience · Sep 2026 – Present',
+          title: 'Python Developer Intern',
+          subtitle: 'Infosys Springboard (Virtual) · Sep 2026 – Present',
+          summary: 'Building a Feature Management System with release control assistance using Python and FastAPI; designing and testing REST APIs.',
+          details: [
+            'Infosys Springboard (Virtual), Sep 2026 – Present.',
+            'Building a Feature Management System with release control assistance using Python and FastAPI; designing and testing REST APIs.'
+          ],
+          tags: ['Python', 'FastAPI', 'REST APIs'],
+          links: []
+        },
+        'exp-cisco': {
+          id: 'exp-cisco',
+          artKey: 'exp-cisco',
+          category: 'Experience · Jun – Aug 2026',
+          title: 'AI Intern',
+          subtitle: 'Cisco Networking Academy (AICTE) · Jun – Aug 2026',
+          summary: 'Training in AI/ML pipelines, exploratory data analysis and model evaluation.',
+          details: [
+            'Cisco Networking Academy (AICTE), Jun – Aug 2026.',
+            'Training in AI/ML pipelines, exploratory data analysis and model evaluation.'
+          ],
+          tags: ['AI/ML Pipelines', 'Exploratory Data Analysis', 'Model Evaluation'],
+          links: []
+        },
+        'about-education': {
+          id: 'about-education',
+          artKey: 'about-education',
+          category: 'About & Education',
+          title: 'B.Tech Computer Science (Data Science)',
+          subtitle: 'Lakshmi Narain College of Technology Excellence, Bhopal',
+          summary: 'CGPA 8.29/10. Expected June 2027. Final-year student building machine learning systems and full-stack applications.',
+          details: [
+            'Final-year Computer Science (Data Science) student building machine learning systems and full-stack applications. Open to ML and software roles.',
+            'B.Tech Computer Science (Data Science), Lakshmi Narain College of Technology Excellence, Bhopal. CGPA 8.29/10. Expected June 2027.'
+          ],
+          tags: ['LNCTE Bhopal', 'CGPA 8.29/10', 'Expected June 2027'],
+          links: []
+        },
+
+        // Skills and Tools
+        'skill-languages': {
+          id: 'skill-languages',
+          artKey: 'skill-languages',
+          category: 'Skills and Tools',
+          title: 'Languages',
+          summary: 'Python, SQL, TypeScript, JavaScript, C++',
+          details: ['Python, SQL, TypeScript, JavaScript, C++.'],
+          tags: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'C++'],
+          links: []
+        },
+        'skill-ml': {
+          id: 'skill-ml',
+          artKey: 'skill-ml',
+          category: 'Skills and Tools',
+          title: 'ML and AI',
+          summary: 'Pandas, NumPy, Scikit-learn, PyTorch, Transformers, NLP, LLM APIs, Prompt Engineering',
+          details: ['Pandas, NumPy, Scikit-learn, PyTorch, Transformers, NLP, LLM APIs, Prompt Engineering.'],
+          tags: ['Pandas', 'NumPy', 'Scikit-learn', 'PyTorch', 'Transformers', 'NLP', 'LLM APIs', 'Prompt Engineering'],
+          links: []
+        },
+        'skill-web': {
+          id: 'skill-web',
+          artKey: 'skill-web',
+          category: 'Skills and Tools',
+          title: 'Web and mobile',
+          summary: 'Django, FastAPI, React, React Native',
+          details: ['Django, FastAPI, React, React Native.'],
+          tags: ['Django', 'FastAPI', 'React', 'React Native'],
+          links: []
+        },
+        'skill-db': {
+          id: 'skill-db',
+          artKey: 'skill-db',
+          category: 'Skills and Tools',
+          title: 'Databases and tools',
+          summary: 'MySQL, PostgreSQL, SQLite, MongoDB, Git, GitHub, Render, Vercel',
+          details: ['MySQL, PostgreSQL, SQLite, MongoDB, Git, GitHub, Render, Vercel.'],
+          tags: ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Git', 'GitHub', 'Render', 'Vercel'],
+          links: []
+        },
+
+        // Achievements
+        'ach-nec': {
+          id: 'ach-nec',
+          artKey: 'achievement-default',
+          category: 'Achievement',
+          title: 'All India Rank 8',
+          subtitle: 'National Entrepreneurship Challenge, IIT Bombay',
+          summary: 'All India Rank 8, National Entrepreneurship Challenge, IIT Bombay.',
+          details: ['All India Rank 8, National Entrepreneurship Challenge, IIT Bombay.'],
+          tags: ['IIT Bombay'],
+          links: []
+        },
+        'ach-cognizant': {
+          id: 'ach-cognizant',
+          artKey: 'achievement-default',
+          category: 'Achievement',
+          title: 'National Semifinalist',
+          subtitle: 'Cognizant Technoverse Hackathon 2026',
+          summary: 'National Semifinalist, Cognizant Technoverse Hackathon 2026.',
+          details: ['National Semifinalist, Cognizant Technoverse Hackathon 2026.'],
+          tags: ['2026'],
+          links: []
+        },
+        'ach-anveshan': {
+          id: 'ach-anveshan',
+          artKey: 'achievement-default',
+          category: 'Achievement',
+          title: 'Finalist',
+          subtitle: 'Anveshan DataSprint 2.0',
+          summary: 'Finalist, Anveshan DataSprint 2.0.',
+          details: ['Finalist, Anveshan DataSprint 2.0.'],
+          tags: ['Anveshan DataSprint 2.0'],
+          links: []
+        },
+
+        // Certifications
+        'cert-aws-ml': {
+          id: 'cert-aws-ml',
+          artKey: 'cert-default',
+          category: 'Certification',
+          title: 'AWS Academy Machine Learning Foundations',
+          subtitle: 'AWS Academy',
+          summary: 'AWS Academy Machine Learning Foundations.',
+          details: ['AWS Academy Machine Learning Foundations.'],
+          tags: ['AWS Academy'],
+          links: []
+        },
+        'cert-aws-de': {
+          id: 'cert-aws-de',
+          artKey: 'cert-default',
+          category: 'Certification',
+          title: 'AWS Academy Data Engineering',
+          subtitle: 'AWS Academy',
+          summary: 'AWS Academy Data Engineering.',
+          details: ['AWS Academy Data Engineering.'],
+          tags: ['AWS Academy'],
+          links: []
+        },
+        'cert-wipro': {
+          id: 'cert-wipro',
+          artKey: 'cert-default',
+          category: 'Certification',
+          title: 'Data Science with Python',
+          subtitle: 'Wipro TalentNext',
+          summary: 'Data Science with Python (Wipro TalentNext).',
+          details: ['Data Science with Python (Wipro TalentNext).'],
+          tags: ['Wipro TalentNext'],
+          links: []
+        },
+        'cert-dbms': {
+          id: 'cert-dbms',
+          artKey: 'cert-default',
+          category: 'Certification',
+          title: 'DBMS 1 and 2',
+          subtitle: 'Infosys Springboard',
+          summary: 'DBMS 1 and 2 (Infosys Springboard).',
+          details: ['DBMS 1 and 2 (Infosys Springboard).'],
+          tags: ['Infosys Springboard'],
+          links: []
+        },
+        'cert-genai': {
+          id: 'cert-genai',
+          artKey: 'cert-default',
+          category: 'Certification',
+          title: 'Generative AI',
+          subtitle: 'Nasscom FutureSkills Prime',
+          summary: 'Generative AI (Nasscom FutureSkills Prime).',
+          details: ['Generative AI (Nasscom FutureSkills Prime).'],
+          tags: ['Nasscom FutureSkills Prime'],
+          links: []
+        }
+      };
+
+      /* Certificate image support: files go in the "certificates" folder; the SVG is the fallback. */
+      const CERT_IMAGES = {
+        'cert-aws-ml': 'certificates/aws-machine-learning-foundations.jpg',
+        'cert-aws-de': 'certificates/aws-data-engineering.jpg',
+        'cert-wipro': 'certificates/wipro-data-science-python.jpg',
+        'cert-dbms': 'certificates/infosys-dbms.jpg',
+        'cert-oop': 'certificates/infosys-oop-python.jpg',
+        'ach-anveshan': 'certificates/anveshan-datasprint-finalist.png'
+      };
+      const CERT_VERIFY = {
+        'cert-aws-ml': 'https://www.credly.com/go/usezMZQP',
+        'cert-aws-de': 'https://www.credly.com/go/CwT4ajR4'
+      };
+      ITEMS['cert-oop'] = {
+        id: 'cert-oop', artKey: 'cert-default', category: 'Certification',
+        title: 'Object Oriented Programming using Python', subtitle: 'Infosys Springboard',
+        summary: 'Object Oriented Programming using Python (Infosys Springboard), completed April 2026.',
+        details: ['Object Oriented Programming using Python (Infosys Springboard), completed April 28, 2026.'],
+        tags: ['Infosys Springboard'], links: []
+      };
+      Object.keys(CERT_IMAGES).forEach((id) => {
+        const links = [{ label: 'View certificate', url: CERT_IMAGES[id], primary: true }];
+        if (CERT_VERIFY[id]) links.push({ label: 'Verify on Credly', url: CERT_VERIFY[id], primary: false });
+        ITEMS[id].links = links;
+      });
+      function getArtNode(item) {
+        const img = CERT_IMAGES[item.id];
+        const wrap = document.createElement('div');
+        if (!img) { wrap.className = 'w-full h-full'; wrap.innerHTML = getArtworkSVG(item.artKey); return wrap; }
+        wrap.className = 'w-full h-full bg-[#0f0f0f] flex items-center justify-center';
+        const el = document.createElement('img');
+        el.src = img;
+        el.alt = item.title + ' certificate';
+        el.loading = 'lazy';
+        el.className = 'w-full h-full object-contain';
+        el.addEventListener('error', () => { wrap.innerHTML = getArtworkSVG(item.artKey); });
+        wrap.appendChild(el);
+        return wrap;
+      }
+
+      const ROWS = [
+        {
+          id: 'row-projects',
+          title: 'Featured Projects',
+          itemIds: ['proj-scriptlens', 'proj-entity', 'proj-linkedink', 'proj-mealsync', 'proj-oneself']
+        },
+        {
+          id: 'row-experience',
+          title: 'Experience & Education',
+          itemIds: ['exp-infosys', 'exp-cisco', 'about-education']
+        },
+        {
+          id: 'row-skills',
+          title: 'Skills and Tools',
+          itemIds: ['skill-languages', 'skill-ml', 'skill-web', 'skill-db']
+        },
+        {
+          id: 'row-achievements',
+          title: 'Achievements',
+          itemIds: ['ach-nec', 'ach-cognizant', 'ach-anveshan']
+        },
+        {
+          id: 'row-certifications',
+          title: 'Certifications',
+          itemIds: ['cert-aws-ml', 'cert-aws-de', 'cert-wipro', 'cert-dbms', 'cert-oop', 'cert-genai']
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+       * 3. RENDER CARDS & ROWS
+       * ------------------------------------------------------------------- */
+      let exploredIds = [];
+      let lastFocusedElement = null;
+
+      const rowsContainer = document.getElementById('portfolio-rows-container');
+      const continueSection = document.getElementById('continue-exploring-section');
+      const continueTrack = document.getElementById('continue-exploring-track');
+      const srLive = document.getElementById('sr-live-region');
+
+      function createCardElement(item) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.itemId = item.id;
+
+        const widthClass = item.compact
+          ? 'w-[70vw] sm:w-[245px] lg:w-[260px]'
+          : 'w-[80vw] sm:w-[320px] lg:w-[345px]';
+
+        btn.className = [
+          'nf-card shrink-0 text-left flex flex-col overflow-hidden',
+          'bg-netflix-card rounded-lg shadow-card cursor-pointer',
+          widthClass
+        ].join(' ');
+
+        // 16:9 Thumbnail Artwork
+        const artWrap = document.createElement('div');
+        artWrap.className = 'w-full aspect-video bg-black overflow-hidden relative';
+        artWrap.appendChild(getArtNode(item));
+
+        // Card Text Body
+        const body = document.createElement('div');
+        body.className = 'p-4 sm:p-5 flex-1 flex flex-col justify-between';
+
+        const top = document.createElement('div');
+        const cat = document.createElement('span');
+        cat.className = 'font-heading text-[11px] uppercase tracking-[0.14em] text-netflix-red font-bold block mb-1';
+        cat.textContent = item.category;
+
+        const title = document.createElement('h3');
+        title.className = 'font-heading text-lg sm:text-xl font-bold text-white leading-snug mb-1.5';
+        title.textContent = item.title;
+
+        top.appendChild(cat);
+        top.appendChild(title);
+
+        if (item.subtitle) {
+          const sub = document.createElement('p');
+          sub.className = 'text-xs sm:text-sm text-white/80 font-medium mb-1.5';
+          sub.textContent = item.subtitle;
+          top.appendChild(sub);
+        }
+
+        const summary = document.createElement('p');
+        summary.className = 'text-sm text-netflix-muted leading-relaxed line-clamp-3 mb-3';
+        summary.textContent = item.summary;
+        top.appendChild(summary);
+
+        const footer = document.createElement('div');
+        footer.className = 'flex items-center justify-between pt-2.5 border-t border-white/10 text-xs';
+        const leftMeta = document.createElement('span');
+        leftMeta.className = 'text-netflix-muted';
+        leftMeta.textContent = item.links && item.links.length > 0
+          ? item.links.map((l) => l.label.replace('View ', '')).join(' · ')
+          : 'Details';
+        const rightMeta = document.createElement('span');
+        rightMeta.className = 'text-white font-semibold';
+        rightMeta.textContent = 'Open →';
+
+        footer.appendChild(leftMeta);
+        footer.appendChild(rightMeta);
+
+        body.appendChild(top);
+        body.appendChild(footer);
+
+        btn.appendChild(artWrap);
+        btn.appendChild(body);
+
+        btn.addEventListener('click', () => openDetailModal(item.id, btn));
+        return btn;
+      }
+
+      function renderAllRows() {
+        rowsContainer.innerHTML = '';
+
+        ROWS.forEach((row) => {
+          const section = document.createElement('section');
+          section.id = row.id;
+          section.className = 'scroll-mt-24';
+          section.setAttribute('aria-labelledby', `${row.id}-heading`);
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-4 mb-3';
+
+          const heading = document.createElement('h2');
+          heading.id = `${row.id}-heading`;
+          heading.className = 'font-heading text-xl sm:text-2xl font-bold text-white tracking-tight';
+          heading.textContent = row.title;
+          header.appendChild(heading);
+
+          const trackId = `${row.id}-track`;
+          const controls = document.createElement('div');
+          controls.className = 'hidden md:flex items-center gap-2';
+          controls.innerHTML = `
+            <button type="button" data-scroll-target="${trackId}" data-scroll-dir="-1"
+              class="row-arrow-btn w-9 h-9 rounded-md bg-netflix-card hover:bg-netflix-hover border border-white/15 text-white flex items-center justify-center transition-colors"
+              aria-label="Scroll ${row.title} left">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <button type="button" data-scroll-target="${trackId}" data-scroll-dir="1"
+              class="row-arrow-btn w-9 h-9 rounded-md bg-netflix-card hover:bg-netflix-hover border border-white/15 text-white flex items-center justify-center transition-colors"
+              aria-label="Scroll ${row.title} right">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          `;
+          header.appendChild(controls);
+
+          const track = document.createElement('div');
+          track.id = trackId;
+          track.className = 'row-scroll flex gap-4 sm:gap-5 overflow-x-auto py-3 px-1 -mx-1';
+
+          row.itemIds.forEach((id) => {
+            if (ITEMS[id]) track.appendChild(createCardElement(ITEMS[id]));
+          });
+
+          section.appendChild(header);
+          section.appendChild(track);
+          rowsContainer.appendChild(section);
+        });
+
+        bindRowArrowButtons();
+      }
+
+      function renderContinueExploring() {
+        if (exploredIds.length === 0) {
+          continueSection.classList.add('hidden');
+          return;
+        }
+        continueSection.classList.remove('hidden');
+        continueTrack.innerHTML = '';
+        exploredIds.forEach((id) => {
+          if (ITEMS[id]) continueTrack.appendChild(createCardElement(ITEMS[id]));
+        });
+      }
+
+      function bindRowArrowButtons() {
+        document.querySelectorAll('.row-arrow-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const track = document.getElementById(btn.dataset.scrollTarget);
+            const dir = Number(btn.dataset.scrollDir || 1);
+            if (track) {
+              const amount = Math.max(320, track.clientWidth * 0.72);
+              track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+            }
+          };
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. DETAIL MODAL
+       * ------------------------------------------------------------------- */
+      const detailModal = document.getElementById('detail-modal');
+
+      function openDetailModal(itemId, triggerEl) {
+        const item = ITEMS[itemId];
+        if (!item) return;
+
+        lastFocusedElement = triggerEl || document.activeElement;
+
+        // Track in Continue Exploring (most recent first)
+        exploredIds = [itemId, ...exploredIds.filter((id) => id !== itemId)];
+        renderContinueExploring();
+
+        const modalArt = document.getElementById('modal-banner-art'); modalArt.innerHTML = ''; modalArt.appendChild(getArtNode(item));
+        document.getElementById('modal-category').textContent = item.category;
+        document.getElementById('modal-title').textContent = item.title;
+
+        const subEl = document.getElementById('modal-subtitle');
+        if (item.subtitle) {
+          subEl.textContent = item.subtitle;
+          subEl.classList.remove('hidden');
+        } else {
+          subEl.classList.add('hidden');
+        }
+
+        const bodyEl = document.getElementById('modal-body');
+        bodyEl.innerHTML = '';
+        item.details.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          bodyEl.appendChild(p);
+        });
+
+        const tagsEl = document.getElementById('modal-tags');
+        tagsEl.innerHTML = '';
+        if (item.tags && item.tags.length > 0) {
+          tagsEl.classList.remove('hidden');
+          item.tags.forEach((t) => {
+            const span = document.createElement('span');
+            span.className = 'text-xs sm:text-sm bg-netflix-card border border-white/15 text-netflix-muted px-3 py-1 rounded-md';
+            span.textContent = t;
+            tagsEl.appendChild(span);
+          });
+        } else {
+          tagsEl.classList.add('hidden');
+        }
+
+        const linksEl = document.getElementById('modal-links');
+        linksEl.innerHTML = '';
+        if (item.links && item.links.length > 0) {
+          linksEl.classList.remove('hidden');
+          item.links.forEach((link) => {
+            const a = document.createElement('a');
+            a.href = link.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = link.primary
+              ? 'inline-flex items-center gap-2 bg-white hover:bg-white/85 text-black font-heading font-bold text-sm sm:text-base px-5 py-2.5 rounded-md transition-colors'
+              : 'inline-flex items-center gap-2 bg-netflix-card hover:bg-netflix-hover border border-white/25 text-white font-heading font-semibold text-sm sm:text-base px-5 py-2.5 rounded-md transition-colors';
+            a.textContent = link.label;
+            linksEl.appendChild(a);
+          });
+        } else {
+          linksEl.classList.add('hidden');
+        }
+
+        detailModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('close-detail-modal').focus();
+      }
+
+      function closeDetailModal() {
+        detailModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. 3-OPTION RESUME DROPDOWN & TAILORED RESUME MODAL
+       * ------------------------------------------------------------------- */
+      const resumeDropdownBtn = document.getElementById('resume-dropdown-btn');
+      const resumeDropdownMenu = document.getElementById('resume-dropdown-menu');
+      const resumeChevron = document.getElementById('resume-chevron');
+      const resumeModal = document.getElementById('resume-modal');
+      const resumeContent = document.getElementById('resume-content');
+      const resumeTrackBadge = document.getElementById('resume-track-badge');
+
+      /* Put each PDF in the "resume" folder and set its file name here. Empty = show the built-in resume view. */
+      const RESUME_FILES = { aiml: 'resume-aiml.pdf', datascience: 'resume-data-science.pdf', swe: 'resume-software-engineer.pdf' };
+      const RESUME_TRACKS = {
+        aiml: {
+          title: 'Artificial Intelligence & Machine Learning',
+          projectsOrder: ['proj-scriptlens', 'proj-entity', 'proj-linkedink', 'proj-mealsync', 'proj-oneself'],
+          experienceOrder: ['exp-cisco', 'exp-infosys'],
+          skillsOrder: ['skill-ml', 'skill-languages', 'skill-web', 'skill-db']
+        },
+        datascience: {
+          title: 'Data Science',
+          projectsOrder: ['proj-entity', 'proj-scriptlens', 'proj-mealsync', 'proj-linkedink', 'proj-oneself'],
+          experienceOrder: ['exp-cisco', 'exp-infosys'],
+          skillsOrder: ['skill-ml', 'skill-languages', 'skill-db', 'skill-web']
+        },
+        swe: {
+          title: 'Software Engineer',
+          projectsOrder: ['proj-linkedink', 'proj-mealsync', 'proj-scriptlens', 'proj-entity', 'proj-oneself'],
+          experienceOrder: ['exp-infosys', 'exp-cisco'],
+          skillsOrder: ['skill-languages', 'skill-web', 'skill-db', 'skill-ml']
+        }
+      };
+
+      function toggleResumeDropdown(forceState) {
+        const isOpen = !resumeDropdownMenu.classList.contains('hidden');
+        const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+        resumeDropdownMenu.classList.toggle('hidden', !nextOpen);
+        resumeDropdownBtn.setAttribute('aria-expanded', String(nextOpen));
+        resumeChevron.style.transform = nextOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      function openResumeModal(trackKey, triggerEl) {
+        const track = RESUME_TRACKS[trackKey] || RESUME_TRACKS.aiml;
+        if (RESUME_FILES[trackKey]) {
+          toggleResumeDropdown(false);
+          window.open('resume/' + RESUME_FILES[trackKey], '_blank', 'noopener');
+          return;
+        }
+        lastFocusedElement = triggerEl || resumeDropdownBtn;
+        toggleResumeDropdown(false);
+
+        resumeTrackBadge.textContent = track.title;
+
+        const projectsHTML = track.projectsOrder.map((id) => {
+          const p = ITEMS[id];
+          return `<li><strong class="text-white">${p.title} (${p.category}):</strong> ${p.summary}</li>`;
+        }).join('');
+
+        const expHTML = track.experienceOrder.map((id) => {
+          const e = ITEMS[id];
+          return `
+            <div>
+              <div class="flex flex-col sm:flex-row sm:justify-between">
+                <p class="font-semibold text-white">${e.title} — ${e.subtitle.split(' · ')[0]}</p>
+                <p class="text-sm text-netflix-muted">${e.subtitle.split(' · ')[1] || ''}</p>
+              </div>
+              <p class="text-sm text-white/90 mt-1">${e.summary}</p>
+            </div>`;
+        }).join('');
+
+        const skillsHTML = track.skillsOrder.map((id) => {
+          const s = ITEMS[id];
+          return `<p><strong class="text-white">${s.title}:</strong> ${s.summary}</p>`;
+        }).join('');
+
+        resumeContent.innerHTML = `
+          <div class="mb-6">
+            <h2 id="resume-modal-title" class="font-heading text-3xl font-bold text-white mb-1">Umanshi Gupta</h2>
+            <p class="text-netflix-red font-heading font-semibold text-base mb-2">${track.title}</p>
+            <p class="text-sm text-netflix-muted flex flex-wrap gap-x-3 gap-y-1">
+              <span>umanshi121@gmail.com</span>
+              <span>·</span>
+              <a href="https://github.com/Umanshiii" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">github.com/Umanshiii</a>
+              <span>·</span>
+              <a href="https://www.linkedin.com/in/umanshiii/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">linkedin.com/in/umanshiii</a>
+            </p>
+            <p class="text-white/95 text-base mt-3 leading-relaxed">
+              Final-year Computer Science (Data Science) student building machine learning systems and full-stack applications. Open to ML and software roles.
+            </p>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="font-heading text-sm font-bold text-netflix-red uppercase tracking-[0.15em] border-b border-white/15 pb-1.5 mb-3">Education</h3>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <p class="font-semibold text-white">B.Tech Computer Science (Data Science)</p>
+                <p class="text-sm text-netflix-muted">Lakshmi Narain College of Technology Excellence, Bhopal</p>
+              </div>
+              <div class="text-sm text-netflix-muted sm:text-right">
+                <p class="text-white font-medium">CGPA 8.29/10</p>
+                <p>Expected June 2027</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="font-heading text-sm font-bold text-netflix-red uppercase tracking-[0.15em] border-b border-white/15 pb-1.5 mb-3">Experience</h3>
+            <div class="space-y-4">${expHTML}</div>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="font-heading text-sm font-bold text-netflix-red uppercase tracking-[0.15em] border-b border-white/15 pb-1.5 mb-3">Projects</h3>
+            <ul class="space-y-2.5 text-sm text-white/90">${projectsHTML}</ul>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="font-heading text-sm font-bold text-netflix-red uppercase tracking-[0.15em] border-b border-white/15 pb-1.5 mb-3">Skills and Tools</h3>
+            <div class="space-y-1.5 text-sm text-white/90">${skillsHTML}</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <h3 class="font-heading text-sm font-bold text-netflix-red uppercase tracking-[0.15em] border-b border-white/15 pb-1.5 mb-3">Achievements</h3>
+              <ul class="list-disc list-inside space-y-1.5 text-sm text-white/90">
+                <li>All India Rank 8, National Entrepreneurship Challenge, IIT Bombay</li>
+                <li>National Semifinalist, Cognizant Technoverse Hackathon 2026</li>
+                <li>Finalist, Anveshan DataSprint 2.0</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-heading text-sm font-bold text-netflix-red uppercase tracking-[0.15em] border-b border-white/15 pb-1.5 mb-3">Certifications</h3>
+              <ul class="list-disc list-inside space-y-1.5 text-sm text-white/90">
+                <li>AWS Academy Machine Learning Foundations</li>
+                <li>AWS Academy Data Engineering</li>
+                <li>Data Science with Python (Wipro TalentNext)</li>
+                <li>DBMS 1 and 2 (Infosys Springboard)</li>
+                <li>Generative AI (Nasscom FutureSkills Prime)</li>
+              </ul>
+            </div>
+          </div>
+        `;
+
+        resumeModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('close-resume-modal').focus();
+        srLive.textContent = `${track.title} resume opened.`;
+      }
+
+      function closeResumeModal() {
+        resumeModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. EVENT LISTENERS & INITIALIZATION
+       * ------------------------------------------------------------------- */
+      // Navbar solid transition on scroll
+      const siteHeader = document.getElementById('site-header');
+      function updateHeaderScroll() {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+      }
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
+
+      // Resume dropdown interactions
+      resumeDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleResumeDropdown();
+      });
+
+      document.querySelectorAll('.resume-track-option').forEach((opt) => {
+        opt.addEventListener('click', () => openResumeModal(opt.dataset.resumeTrack, resumeDropdownBtn));
+      });
+
+      // Close dropdown on outside click
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('resume-dropdown-wrapper').contains(e.target)) {
+          toggleResumeDropdown(false);
+        }
+      });
+
+      // Modal close buttons & backdrop clicks
+      document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeDetailModal();
+      });
+
+      document.getElementById('close-resume-modal').addEventListener('click', closeResumeModal);
+      resumeModal.addEventListener('click', (e) => {
+        if (e.target === resumeModal) closeResumeModal();
+      });
+      document.getElementById('print-resume-btn').addEventListener('click', () => window.print());
+
+      // Esc key closes dropdown or active modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!resumeDropdownMenu.classList.contains('hidden')) {
+            toggleResumeDropdown(false);
+            resumeDropdownBtn.focus();
+          } else if (!detailModal.classList.contains('hidden')) {
+            closeDetailModal();
+          } else if (!resumeModal.classList.contains('hidden')) {
+            closeResumeModal();
+          }
+        }
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNavDrawer.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNavDrawer.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Copy email button (iFrame-safe)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+      let copyTimer = null;
+
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'umanshi121@gmail.com';
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+
+          copyEmailLabel.textContent = 'Copied!';
+          srLive.textContent = 'Email copied to clipboard.';
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            copyEmailLabel.textContent = 'Copy email';
+          }, 2200);
+        } catch (err) {
+          srLive.textContent = 'Email is umanshi121@gmail.com.';
+        }
+      });
+
+      // Initial render directly on Home screen
+      renderAllRows();
+    })();
+  </script>
 </body>
 </html>
